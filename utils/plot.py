@@ -4,11 +4,34 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
 def generate_box_plot(data: pd.DataFrame, *, x: str = "day_name", xlabel: str = "Дни недели") -> None:
     """Функция для построения boxplot."""
-    sns.boxplot(data=data, x=x, y="count", width=0.5, showmeans=True, meanprops={
-        "marker": "o", "markerfacecolor": "white", "markeredgecolor": "black", "markersize": "8"
-    })
+    sns.boxplot(
+        data=data,
+        x=x,
+        y="count",
+        hue=x,
+        legend=False,
+        width=0.5,
+        showmeans=True,
+        meanprops={
+            "marker": "o",
+            "markerfacecolor": "white",
+            "markeredgecolor": "black",
+            "markersize": 8
+        },
+        palette="bright",       # палитра для каждого уровня x
+        flierprops={
+            "marker": "D",
+            "markerfacecolor": "black",
+            "markeredgecolor": "black",
+            "markersize": 4
+        }
+    )
     plt.xlabel(xlabel)
     plt.ylabel("Количество")
     plt.show()
